@@ -4,301 +4,450 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blue Hydrangea 🌸</title>
+<title>Blue Hydrangea | A Flower for You</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    height: 100vh;
     overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background:
-        radial-gradient(ellipse at center,
-        #172a49 0%, #080f20 55%, #030711 100%);
+    background: #030711;
+    font-family: Georgia, serif;
 }
 
-/* Background glow */
-.scene {
-    position: relative;
+canvas {
+    display: block;
+}
+
+#title {
+    position: fixed;
+    bottom: 8%;
     width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1000px;
-}
-
-.glow {
-    position: absolute;
-    width: 430px;
-    height: 430px;
-    border-radius: 50%;
-    background: #3678df;
-    filter: blur(120px);
-    opacity: 0.18;
-}
-
-/* Flower */
-.flower {
-    position: relative;
-    width: 360px;
-    height: 430px;
-    animation: sway 5s ease-in-out infinite;
-    transform-origin: 50% 90%;
-}
-
-@keyframes sway {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg); }
-}
-
-/* Stem */
-.stem {
-    position: absolute;
-    left: 177px;
-    top: 185px;
-    width: 8px;
-    height: 220px;
-    background: linear-gradient(90deg,
-        #163b29, #4d9960, #183c29);
-    border-radius: 50%;
-    transform: rotate(-4deg);
-    transform-origin: top;
-}
-
-/* Leaves */
-.leaf {
-    position: absolute;
-    width: 110px;
-    height: 48px;
-    background: linear-gradient(135deg,
-        #78a96c, #286340 65%, #153d2b);
-    border-radius: 0 100% 0 100%;
-    box-shadow: inset 0 2px 8px #a5ce83;
-}
-
-.leaf::after {
-    content: "";
-    position: absolute;
-    left: 8px;
-    top: 24px;
-    width: 95px;
-    height: 1px;
-    background: #b4d18b;
-    transform: rotate(-15deg);
-    opacity: .6;
-}
-
-.leaf.left {
-    top: 285px;
-    left: 72px;
-    transform: rotate(15deg);
-    transform-origin: right center;
-}
-
-.leaf.right {
-    top: 330px;
-    left: 180px;
-    transform: scaleX(-1) rotate(10deg);
-}
-
-/* Hydrangea flower head */
-.flower-head {
-    position: absolute;
-    left: 50%;
-    top: 45px;
-    width: 300px;
-    height: 260px;
-    transform: translateX(-50%);
-}
-
-/* Individual blossoms */
-.blossom {
-    position: absolute;
-    width: 65px;
-    height: 65px;
+    text-align: center;
+    color: #c6dcff;
+    letter-spacing: 7px;
+    font-size: 19px;
     opacity: 0;
-    transform: scale(0);
-    animation: bloom 1.2s cubic-bezier(.2,.8,.3,1.2) forwards;
-    transform-origin: center;
-}
-
-@keyframes bloom {
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Four rounded petals */
-.petal {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    border-radius: 70% 70% 65% 65%;
-    background: radial-gradient(circle at 35% 30%,
-        #e0f4ff 0%, #9acaff 25%,
-        #5598ed 65%, #2857a8 100%);
-    box-shadow:
-        inset -3px -4px 7px rgba(13, 45, 120, .35),
-        inset 2px 2px 6px rgba(255,255,255,.65),
-        0 2px 5px rgba(0,0,0,.18);
-}
-
-.petal:nth-child(1) {
-    left: 4px;
-    top: 4px;
-    transform: rotate(-35deg);
-}
-
-.petal:nth-child(2) {
-    right: 4px;
-    top: 4px;
-    transform: rotate(35deg);
-}
-
-.petal:nth-child(3) {
-    left: 4px;
-    bottom: 4px;
-    transform: rotate(-135deg);
-}
-
-.petal:nth-child(4) {
-    right: 4px;
-    bottom: 4px;
-    transform: rotate(135deg);
-}
-
-/* Flower center */
-.center {
-    position: absolute;
-    left: 28px;
-    top: 28px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: radial-gradient(circle,
-        #fff6c7, #e9c96c 60%, #bd8e38);
-    box-shadow: 0 0 7px #fff2ad;
-}
-
-/* Flower lighting */
-.blossom::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle,
-        transparent 30%, rgba(80,150,255,.08));
+    animation: titleIn 3s 4s forwards;
+    text-shadow: 0 0 25px #579cff;
     pointer-events: none;
 }
 
-/* Gentle leaf movement */
-.leaf {
-    animation: leafSway 4s ease-in-out infinite alternate;
+#subtitle {
+    display: block;
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #8caedb;
 }
 
-@keyframes leafSway {
-    from { rotate: -2deg; }
-    to { rotate: 4deg; }
+@keyframes titleIn {
+    to { opacity: 1; }
 }
 
-/* Heading */
-.caption {
-    position: absolute;
-    bottom: 45px;
-    color: #b9d9ff;
-    font-family: Georgia, serif;
-    font-size: 25px;
-    letter-spacing: 5px;
-    text-align: center;
-    text-shadow: 0 0 20px #5598ed;
-    opacity: 0;
-    animation: appear 2s 2s forwards;
-}
-
-@keyframes appear {
-    to { opacity: .9; }
-}
-
-@media(max-width: 500px) {
-    .flower {
-        transform: scale(.8);
-    }
-    .caption {
-        font-size: 18px;
-    }
+#loading {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #b9d8ff;
+    background: #030711;
+    z-index: 5;
+    letter-spacing: 4px;
+    font-size: 12px;
+    transition: opacity 1.5s;
 }
 </style>
+
 </head>
 
 <body>
 
-<div class="scene">
-    <div class="glow"></div>
+<div id="loading">GROWING SOMETHING BEAUTIFUL...</div>
 
-    <div class="flower">
-
-        <div class="stem"></div>
-
-        <div class="leaf left"></div>
-        <div class="leaf right"></div>
-
-        <div class="flower-head" id="flowerHead"></div>
-
-    </div>
-
-    <div class="caption">BLUE HYDRANGEA</div>
+<div id="title">
+    BLUE HYDRANGEA
+    <span id="subtitle">A LITTLE FLOWER, A LOT OF FEELINGS</span>
 </div>
 
-<script>
-const flowerHead = document.getElementById("flowerHead");
+<script type="module">
 
-// Generate hydrangea blossoms in a rounded cluster
-const rows = 7;
-const cols = 7;
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
+/* SCENE */
 
-        const x = (col - 3) * 38;
-        const y = (row - 3) * 34;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x030711);
+scene.fog = new THREE.FogExp2(0x030711, 0.045);
 
-        // Round the outer boundary of the cluster
-        const distance = Math.sqrt(x*x + y*y);
+const camera = new THREE.PerspectiveCamera(
+    35, window.innerWidth / window.innerHeight, 0.1, 100
+);
 
-        if (distance > 119) continue;
+camera.position.set(0, 2.1, 7.5);
+camera.lookAt(0, 2.1, 0);
 
-        const blossom = document.createElement("div");
-        blossom.className = "blossom";
+const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: false
+});
 
-        blossom.style.left = `${120 + x + (Math.random()*8-4)}px`;
-        blossom.style.top = `${100 + y + (Math.random()*8-4)}px`;
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
 
-        blossom.style.zIndex = Math.round(100 - distance);
-        blossom.style.animationDelay = `${Math.random()*1.8}s`;
+document.body.appendChild(renderer.domElement);
 
-        for (let i = 0; i < 4; i++) {
-            const petal = document.createElement("div");
-            petal.className = "petal";
-            blossom.appendChild(petal);
-        }
+/* LIGHTING */
 
-        const center = document.createElement("div");
-        center.className = "center";
-        blossom.appendChild(center);
+scene.add(new THREE.AmbientLight(0x9bbcff, 0.75));
 
-        flowerHead.appendChild(blossom);
-    }
+const mainLight = new THREE.DirectionalLight(0xffffff, 3);
+mainLight.position.set(-3, 6, 5);
+mainLight.castShadow = true;
+scene.add(mainLight);
+
+const blueLight = new THREE.PointLight(0x438aff, 35, 9);
+blueLight.position.set(2, 3, 2);
+scene.add(blueLight);
+
+const rimLight = new THREE.PointLight(0x769eff, 25, 8);
+rimLight.position.set(-3, 3, -2);
+scene.add(rimLight);
+
+/* FLOWER GROUP */
+
+const plant = new THREE.Group();
+scene.add(plant);
+
+/* STEM */
+
+const stemMaterial = new THREE.MeshStandardMaterial({
+    color: 0x32613b,
+    roughness: 0.85
+});
+
+const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.045, 0.075, 2.1, 20),
+    stemMaterial
+);
+
+stem.position.y = 1.05;
+stem.castShadow = true;
+plant.add(stem);
+
+/* LEAVES */
+
+function createLeaf(x, y, z, rotation, scale) {
+
+    const shape = new THREE.Shape();
+
+    shape.moveTo(0, 0);
+    shape.bezierCurveTo(
+        0.2, 0.35, 0.75, 0.65, 1.15, 0.48
+    );
+    shape.bezierCurveTo(
+        0.95, 0.12, 0.4, -0.1, 0, 0
+    );
+
+    const geometry = new THREE.ShapeGeometry(shape, 24);
+
+    const material = new THREE.MeshStandardMaterial({
+        color: 0x46794c,
+        roughness: 0.72,
+        side: THREE.DoubleSide
+    });
+
+    const leaf = new THREE.Mesh(geometry, material);
+
+    leaf.position.set(x, y, z);
+    leaf.rotation.set(0.15, rotation, -0.25);
+    leaf.scale.setScalar(scale);
+    leaf.castShadow = true;
+    plant.add(leaf);
+
+    // Main leaf vein
+    const veinPoints = [
+        new THREE.Vector3(0, 0, 0.012),
+        new THREE.Vector3(0.55, 0.24, 0.012),
+        new THREE.Vector3(1.1, 0.47, 0.012)
+    ];
+
+    const veinGeometry =
+        new THREE.BufferGeometry().setFromPoints(veinPoints);
+
+    const vein = new THREE.Line(
+        veinGeometry,
+        new THREE.LineBasicMaterial({ color: 0xa1bc76 })
+    );
+
+    vein.position.copy(leaf.position);
+    vein.rotation.copy(leaf.rotation);
+    vein.scale.copy(leaf.scale);
+    plant.add(vein);
+
+    return leaf;
 }
+
+const leaves = [];
+
+leaves.push(createLeaf(-0.05, 0.8, 0.05, 0.2, 1.1));
+leaves.push(createLeaf(-0.05, 1.35, 0.05, 2.9, 0.95));
+leaves.push(createLeaf(-0.05, 0.45, -0.05, 0.8, 0.8));
+
+/* HYDRANGEA PETALS */
+
+const petalGeometry = new THREE.SphereGeometry(1, 20, 16);
+
+const blueShades = [
+    0x6eabff,
+    0x8ec5ff,
+    0x4e82df,
+    0xa5d5ff,
+    0x7699ed,
+    0x5278cb,
+    0xb5dcff
+];
+
+const materials = blueShades.map(color =>
+    new THREE.MeshPhysicalMaterial({
+        color,
+        roughness: 0.38,
+        metalness: 0,
+        clearcoat: 0.25,
+        clearcoatRoughness: 0.4,
+        side: THREE.DoubleSide
+    })
+);
+
+const centerMaterial = new THREE.MeshStandardMaterial({
+    color: 0xf4dc91,
+    emissive: 0x72501a,
+    emissiveIntensity: 0.12,
+    roughness: 0.5
+});
+
+const petalMeshes = [];
+const blossomCount = 340;
+
+/* FLOWER HEAD */
+
+const head = new THREE.Group();
+head.position.set(0, 2.65, 0);
+plant.add(head);
+
+/* Create naturally distributed florets */
+
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+for (let i = 0; i < blossomCount; i++) {
+
+    const y = 1 - (i / (blossomCount - 1)) * 2;
+
+    const radius = Math.sqrt(1 - y * y);
+
+    const theta = goldenAngle * i;
+
+    const direction = new THREE.Vector3(
+        Math.cos(theta) * radius,
+        y,
+        Math.sin(theta) * radius
+    );
+
+    const blossom = new THREE.Group();
+
+    // Slight variation in position creates a natural cluster
+    const size = 0.72 + Math.random() * 0.45;
+
+    blossom.position.copy(direction).multiplyScalar(
+        0.79 + Math.random() * 0.06
+    );
+
+    blossom.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 0, 1),
+        direction
+    );
+
+    const shade = materials[
+        Math.floor(Math.random() * materials.length)
+    ];
+
+    // Four rounded, softly overlapping petals
+    for (let p = 0; p < 4; p++) {
+
+        const angle = p * Math.PI / 2 + Math.PI / 4;
+
+        const petal = new THREE.Mesh(
+            petalGeometry,
+            shade
+        );
+
+        petal.position.set(
+            Math.cos(angle) * 0.105 * size,
+            Math.sin(angle) * 0.105 * size,
+            0
+        );
+
+        petal.scale.set(
+            0.115 * size,
+            0.15 * size,
+            0.035 * size
+        );
+
+        petal.rotation.z = angle;
+
+        petal.castShadow = true;
+        petal.receiveShadow = true;
+
+        blossom.add(petal);
+    }
+
+    // Tiny natural flower center
+    const center = new THREE.Mesh(
+        new THREE.SphereGeometry(0.024 * size, 12, 12),
+        centerMaterial
+    );
+
+    center.position.z = 0.025;
+    blossom.add(center);
+
+    blossom.scale.setScalar(0.001);
+
+    blossom.userData.delay = Math.random() * 2.8;
+    blossom.userData.phase = Math.random() * Math.PI * 2;
+
+    head.add(blossom);
+    petalMeshes.push(blossom);
+}
+
+/* FLOWER BUD / CONNECTION */
+
+const bud = new THREE.Mesh(
+    new THREE.SphereGeometry(0.3, 24, 24),
+    new THREE.MeshStandardMaterial({
+        color: 0x527b4a,
+        roughness: 0.8
+    })
+);
+
+bud.position.y = 2.48;
+plant.add(bud);
+
+/* FLOATING ATMOSPHERIC PARTICLES */
+
+const particles = [];
+
+const particleGeometry = new THREE.SphereGeometry(0.012, 8, 8);
+
+const particleMaterial = new THREE.MeshBasicMaterial({
+    color: 0x9dc9ff,
+    transparent: true,
+    opacity: 0.7
+});
+
+for (let i = 0; i < 70; i++) {
+
+    const particle = new THREE.Mesh(
+        particleGeometry,
+        particleMaterial
+    );
+
+    particle.position.set(
+        (Math.random() - 0.5) * 6,
+        Math.random() * 5,
+        (Math.random() - 0.5) * 4
+    );
+
+    particle.userData.speed = 0.2 + Math.random() * 0.4;
+
+    scene.add(particle);
+    particles.push(particle);
+}
+
+/* ANIMATION */
+
+const clock = new THREE.Clock();
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    const time = clock.getElapsedTime();
+
+    // Flower gently sways in the breeze
+    plant.rotation.z = Math.sin(time * 0.55) * 0.025;
+    plant.rotation.x = Math.sin(time * 0.4) * 0.012;
+
+    // Individual florets gradually bloom
+    petalMeshes.forEach((blossom, i) => {
+
+        const progress = Math.max(
+            0,
+            Math.min(1, (time - blossom.userData.delay) / 2.3)
+        );
+
+        // Smooth ease-out
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        const pulse =
+            1 + Math.sin(time * 1.2 + blossom.userData.phase) * 0.008;
+
+        blossom.scale.setScalar(eased * pulse);
+    });
+
+    // Tiny floating particles
+    particles.forEach(particle => {
+
+        particle.position.y +=
+            particle.userData.speed * 0.003;
+
+        particle.position.x +=
+            Math.sin(time + particle.position.y) * 0.0008;
+
+        if (particle.position.y > 5) {
+            particle.position.y = 0;
+        }
+    });
+
+    // Gentle camera movement
+    camera.position.x = Math.sin(time * 0.15) * 0.08;
+    camera.lookAt(0, 2.1, 0);
+
+    renderer.render(scene, camera);
+}
+
+animate();
+
+/* LOADING SCREEN */
+
+setTimeout(() => {
+    const loading = document.getElementById("loading");
+    loading.style.opacity = "0";
+
+    setTimeout(() => loading.remove(), 1600);
+}, 1200);
+
+/* RESPONSIVE */
+
+window.addEventListener("resize", () => {
+
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
+    );
+});
+
 </script>
 
 </body>
