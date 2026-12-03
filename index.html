@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Hydrangea 🌸</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at center,
+        #172a49 0%, #080f20 55%, #030711 100%);
+}
+
+/* Background glow */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.glow {
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    background: #3678df;
+    filter: blur(120px);
+    opacity: 0.18;
+}
+
+/* Flower */
+.flower {
+    position: relative;
+    width: 360px;
+    height: 430px;
+    animation: sway 5s ease-in-out infinite;
+    transform-origin: 50% 90%;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+/* Stem */
+.stem {
+    position: absolute;
+    left: 177px;
+    top: 185px;
+    width: 8px;
+    height: 220px;
+    background: linear-gradient(90deg,
+        #163b29, #4d9960, #183c29);
+    border-radius: 50%;
+    transform: rotate(-4deg);
+    transform-origin: top;
+}
+
+/* Leaves */
+.leaf {
+    position: absolute;
+    width: 110px;
+    height: 48px;
+    background: linear-gradient(135deg,
+        #78a96c, #286340 65%, #153d2b);
+    border-radius: 0 100% 0 100%;
+    box-shadow: inset 0 2px 8px #a5ce83;
+}
+
+.leaf::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 24px;
+    width: 95px;
+    height: 1px;
+    background: #b4d18b;
+    transform: rotate(-15deg);
+    opacity: .6;
+}
+
+.leaf.left {
+    top: 285px;
+    left: 72px;
+    transform: rotate(15deg);
+    transform-origin: right center;
+}
+
+.leaf.right {
+    top: 330px;
+    left: 180px;
+    transform: scaleX(-1) rotate(10deg);
+}
+
+/* Hydrangea flower head */
+.flower-head {
+    position: absolute;
+    left: 50%;
+    top: 45px;
+    width: 300px;
+    height: 260px;
+    transform: translateX(-50%);
+}
+
+/* Individual blossoms */
+.blossom {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    opacity: 0;
+    transform: scale(0);
+    animation: bloom 1.2s cubic-bezier(.2,.8,.3,1.2) forwards;
+    transform-origin: center;
+}
+
+@keyframes bloom {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Four rounded petals */
+.petal {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 70% 70% 65% 65%;
+    background: radial-gradient(circle at 35% 30%,
+        #e0f4ff 0%, #9acaff 25%,
+        #5598ed 65%, #2857a8 100%);
+    box-shadow:
+        inset -3px -4px 7px rgba(13, 45, 120, .35),
+        inset 2px 2px 6px rgba(255,255,255,.65),
+        0 2px 5px rgba(0,0,0,.18);
+}
+
+.petal:nth-child(1) {
+    left: 4px;
+    top: 4px;
+    transform: rotate(-35deg);
+}
+
+.petal:nth-child(2) {
+    right: 4px;
+    top: 4px;
+    transform: rotate(35deg);
+}
+
+.petal:nth-child(3) {
+    left: 4px;
+    bottom: 4px;
+    transform: rotate(-135deg);
+}
+
+.petal:nth-child(4) {
+    right: 4px;
+    bottom: 4px;
+    transform: rotate(135deg);
+}
+
+/* Flower center */
+.center {
+    position: absolute;
+    left: 28px;
+    top: 28px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        #fff6c7, #e9c96c 60%, #bd8e38);
+    box-shadow: 0 0 7px #fff2ad;
+}
+
+/* Flower lighting */
+.blossom::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        transparent 30%, rgba(80,150,255,.08));
+    pointer-events: none;
+}
+
+/* Gentle leaf movement */
+.leaf {
+    animation: leafSway 4s ease-in-out infinite alternate;
+}
+
+@keyframes leafSway {
+    from { rotate: -2deg; }
+    to { rotate: 4deg; }
+}
+
+/* Heading */
+.caption {
+    position: absolute;
+    bottom: 45px;
+    color: #b9d9ff;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+    text-align: center;
+    text-shadow: 0 0 20px #5598ed;
+    opacity: 0;
+    animation: appear 2s 2s forwards;
+}
+
+@keyframes appear {
+    to { opacity: .9; }
+}
+
+@media(max-width: 500px) {
+    .flower {
+        transform: scale(.8);
+    }
+    .caption {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="glow"></div>
+
+    <div class="flower">
+
+        <div class="stem"></div>
+
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+
+        <div class="flower-head" id="flowerHead"></div>
+
+    </div>
+
+    <div class="caption">BLUE HYDRANGEA</div>
+</div>
+
+<script>
+const flowerHead = document.getElementById("flowerHead");
+
+// Generate hydrangea blossoms in a rounded cluster
+const rows = 7;
+const cols = 7;
+
+for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+
+        const x = (col - 3) * 38;
+        const y = (row - 3) * 34;
+
+        // Round the outer boundary of the cluster
+        const distance = Math.sqrt(x*x + y*y);
+
+        if (distance > 119) continue;
+
+        const blossom = document.createElement("div");
+        blossom.className = "blossom";
+
+        blossom.style.left = `${120 + x + (Math.random()*8-4)}px`;
+        blossom.style.top = `${100 + y + (Math.random()*8-4)}px`;
+
+        blossom.style.zIndex = Math.round(100 - distance);
+        blossom.style.animationDelay = `${Math.random()*1.8}s`;
+
+        for (let i = 0; i < 4; i++) {
+            const petal = document.createElement("div");
+            petal.className = "petal";
+            blossom.appendChild(petal);
+        }
+
+        const center = document.createElement("div");
+        center.className = "center";
+        blossom.appendChild(center);
+
+        flowerHead.appendChild(blossom);
+    }
+}
+</script>
+
+</body>
+</html>
